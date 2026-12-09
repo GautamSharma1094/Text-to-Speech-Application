@@ -19,7 +19,7 @@ Returns the currently available voice choices for supported languages. Voice ava
 
 ### Success response
 
-HTTP `200 OK`WHAT
+HTTP `200 OK`
 
 ```json
 {
