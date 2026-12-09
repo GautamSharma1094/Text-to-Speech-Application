@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "Text-to-Speech Application API",
+    "description": "Requests for the deployed Text-to-Speech API. Run Generate Speech before Download Generated Audio.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://text-to-speech-application-1-t2p2.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "audioUrl",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "response": []
+    },
+    {
+      "name": "List Available Voices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/voices"
+      },
+      "response": []
+    },
+    {
+      "name": "Generate Speech",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "pm.test(\"Speech is generated successfully\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data.audio_url).to.be.a(\"string\");",
+              "});",
+              "if (data.audio_url) {",
+              "    pm.collectionVariables.set(\"audioUrl\", data.audio_url);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello from the Text-to-Speech application.\",\n  \"language\": \"en-US\",\n  \"voice\": \"en-US-AndrewNeural\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/tts"
+      },
+      "response": []
+    },
+    {
+      "name": "Download Generated Audio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}{{audioUrl}}"
+      },
+      "response": []
+    }
+  ]
+}
