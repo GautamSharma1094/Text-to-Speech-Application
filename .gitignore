@@ -1,0 +1,6 @@
+Backend/venv/
+.vscode/
+Backend/**/__pycache__/
+Backend/generated_audio/*.mp3
+Backend/.env
+.env

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text-to-Speech Application</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class=" min-h-screen flex items-center justify-center p-4 tts-body">
+
+    <main class="w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6 tts-card">
+        <header class="border-b border-slate-900/15 pb-4 flex flex-col items-center text-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-950">TEXT TO SPEECH</h1>
+                <p class="text-sm text-slate-800/85">Convert written text into natural-sounding audio</p>
+            </div>
+        </header>
+
+
+        <!-- Error Message Banner -->
+        <div id="errorBox"
+            class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 p-4 text-sm text-rose-300 flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+                <span class="font-bold text-rose-400">!</span>
+                <p id="errorText">An error occurred.</p>
+            </div>
+            <button id="closeErrorBtn" type="button" class="text-rose-400 hover:text-rose-200 text-xs font-semibold">
+                Dismiss
+            </button>
+        </div>
+
+        <!-- Text Input Component -->
+        <section class="space-y-2">
+            <div class="flex items-center justify-between">
+                <label for="ttsInput" class="text-sm font-medium text-slate-950">Enter your text</label>
+                <button id="clearBtn" type="button" class="text-xs text-slate-400 hover:text-white transition">
+                    Clear text
+                </button>
+            </div>
+            <textarea id="ttsInput" rows="5" maxlength="500" placeholder="Hello! Welcome to the Text-to-Speech App..."
+                class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition resize-none"></textarea>
+            <div class="flex items-center justify-between text-xs font-medium text-slate-900">
+                <span>Words: <strong id="wordCount" class="font-bold text-slate-950">0</strong></span>
+                <span id="charCountWrapper">Characters: <strong id="charCount"
+                        class="font-bold text-slate-950">0</strong>/500</span>
+            </div>
+        </section>
+
+        <!-- Language & Voice Selectors -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+                <label for="languageSelect" class="block text-sm font-medium text-slate-950">Language</label>
+                <select id="languageSelect"
+                    class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></select>
+            </div>
+
+            <div class="space-y-1.5">
+                <label for="voiceSelect" class="block text-sm font-medium text-slate-950">Voice</label>
+                <select id="voiceSelect"
+                    class="w-full rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></select>
+            </div>
+        </section>
+
+        <!-- Generate Button -->
+        <div>
+            <button id="generateBtn" type="button"
+                class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-white shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                <span id="generateSpinner" class="hidden spinner"></span>
+                <span id="generateBtnText">Generate Speech</span>
+            </button>
+        </div>
+
+        <!-- Audio Player & Download Section -->
+        <section id="outputSection" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-slate-200">Generated Audio</h2>
+                <span id="selectedMeta" class="text-xs text-slate-400"></span>
+            </div>
+
+            <!-- Native HTML5 Audio Player -->
+            <audio id="audioPlayer" controls class="w-full custom-audio"></audio>
+
+            <!-- Download Button -->
+            <div class="flex justify-end">
+                <a id="downloadBtn" href="#" download="speech.wav"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-medium text-white transition">
+                    Download Audio
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

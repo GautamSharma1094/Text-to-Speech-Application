@@ -1,0 +1,98 @@
+/* Outer background: Deep Royal Indigo (#3D52A0) */
+body.tts-body {
+    background-color: #3d52a0;
+    color: #0f172a;
+}
+
+/* Main card: Periwinkle Blue (#7091E6) with subtle glass/border polish */
+main.tts-card {
+    min-height: 600px;
+    background: linear-gradient(160deg, #7c9bef 0%, #7091e6 55%, #5f82dc 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+/* Crisp light-blue/white surfaces for inputs & output panel */
+#ttsInput,
+#languageSelect,
+#voiceSelect,
+#outputSection {
+    background-color: #f4f7ff;
+    border: 1px solid rgba(61, 82, 160, 0.35);
+    color: #0f172a;
+}
+
+#ttsInput::placeholder {
+    color: #64748b;
+}
+
+#ttsInput:focus,
+#languageSelect:focus,
+#voiceSelect:focus {
+    outline: none;
+    border-color: #3d52a0;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(61, 82, 160, 0.25);
+}
+
+/* Primary action button using #3D52A0 with hover shift */
+#generateBtn {
+    background-color: #3d52a0;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#generateBtn:hover:not(:disabled) {
+    background-color: #2b3b78;
+}
+
+/* Secondary download button accent */
+#downloadBtn {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+#downloadBtn:hover {
+    background-color: #0f172a;
+}
+
+/* Custom scrollbar for textarea */
+textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: #3d52a0;
+    border-radius: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background: #2b3b78;
+}
+
+/* Loading spinner animation */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.custom-audio {
+    height: 40px;
+    border-radius: 8px;
+    color-scheme: light;
+}
